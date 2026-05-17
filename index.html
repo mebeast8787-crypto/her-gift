@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Uroosa ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff4e8a,#6a5cff,#ff758c);
+  background-size:400% 400%;
+  animation:bgMove 10s ease infinite;
+  font-family:'Poppins',sans-serif;
+  position:relative;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.card{
+  width:90%;
+  max-width:380px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.3);
+  padding:35px 25px;
+  border-radius:25px;
+  text-align:center;
+  color:white;
+  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+  animation:pop 1s ease;
+  z-index:10;
+}
+
+@keyframes pop{
+  from{
+    transform:scale(0.5);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+h1{
+  font-size:38px;
+  margin-bottom:10px;
+  text-shadow:0 0 15px rgba(255,255,255,0.8);
+}
+
+.name{
+  font-family:'Dancing Script',cursive;
+  font-size:52px;
+  color:#fff;
+  margin-bottom:15px;
+  text-shadow:0 0 20px #ffb6d9;
+}
+
+.message{
+  font-size:17px;
+  line-height:1.7;
+  margin-bottom:25px;
+}
+
+.btn{
+  padding:14px 28px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  color:#ff4081;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  background:#ffe3ef;
+}
+
+.popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background:white;
+  color:#ff4081;
+  width:90%;
+  max-width:350px;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  z-index:20;
+  transition:0.4s;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.popup.show{
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h2{
+  margin-bottom:15px;
+}
+
+.popup p{
+  color:#555;
+  line-height:1.6;
+}
+
+.hearts span{
+  position:absolute;
+  bottom:-50px;
+  color:white;
+  font-size:20px;
+  animation:floatHearts linear infinite;
+}
+
+@keyframes floatHearts{
+  0%{
+    transform:translateY(0) rotate(0deg);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-120vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.hearts span:nth-child(1){
+  left:10%;
+  animation-duration:8s;
+  font-size:25px;
+}
+.hearts span:nth-child(2){
+  left:25%;
+  animation-duration:6s;
+}
+.hearts span:nth-child(3){
+  left:40%;
+  animation-duration:9s;
+}
+.hearts span:nth-child(4){
+  left:55%;
+  animation-duration:7s;
+}
+.hearts span:nth-child(5){
+  left:70%;
+  animation-duration:10s;
+}
+.hearts span:nth-child(6){
+  left:85%;
+  animation-duration:8s;
+}
+
+@media(max-width:500px){
+
+  h1{
+    font-size:30px;
+  }
+
+  .name{
+    font-size:44px;
+  }
+
+  .message{
+    font-size:15px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts">
+  <span>❤️</span>
+  <span>💖</span>
+  <span>💕</span>
+  <span>💘</span>
+  <span>💝</span>
+  <span>❤️</span>
+</div>
+
+<div class="card">
+
+  <h1>🎉 Happy Birthday 🎂</h1>
+
+  <div class="name">Uroosa ❤️</div>
+
+  <div class="message">
+    On your special day, I just want to remind you how truly amazing,
+    beautiful, and precious you are. 💖<br><br>
+
+    May your smile always shine brighter than the stars
+    and may every moment of your life be filled with love,
+    happiness, and endless joy ✨
+  </div>
+
+  <button class="btn" onclick="openSurprise()">
+    Open Surprise 🎁
+  </button>
+
+</div>
+
+<div class="popup" id="popup">
+  <h2>💖 For Uroosa 💖</h2>
+
+  <p>
+    You are the most beautiful part of my life 🌹<br><br>
+
+    Happy Birthday to the one who makes every moment magical ✨❤️
+  </p>
+</div>
+
+<!-- Optional Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function openSurprise(){
+
+  document.getElementById("popup").classList.add("show");
+
+  confetti({
+    particleCount:250,
+    spread:120,
+    origin:{ y:0.6 }
+  });
+
+}
+
+</script>
+
+</body>
+</html>
